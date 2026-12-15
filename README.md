@@ -6,7 +6,7 @@
 - 支持横排 / 竖排、渐变色、描边、阴影、9 个锚点位置
 - 内置「默认演出」「片尾贡献名单」预设，可保存自己的预设
 - 实时预览；可以先只在自己画面里看，再一键播放到整个房间
-- 纯文字与 DOM/CSS 实时渲染，**不生成图片、不访问外部字体或统计服务**
+- 纯文字与 DOM/CSS 实时渲染
 - 可与旧版 Full Suite 同时使用，数据互不影响
 
 > 本项目是独立第三方扩展，非 FullPeople / Full Suite / Owlbear Rodeo 官方作品。来源与许可见 [NOTICE.md](NOTICE.md)；「文字演出」提取自 [FullPeople/obr-suite](https://github.com/FullPeople/obr-suite) 的 dev 分支。

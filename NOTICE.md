@@ -18,7 +18,7 @@
 
 - **上游基线**：`FullPeople/obr-suite` 的 `dev` 分支，提交 `6293e3f52dfc576fa3c259cce1fd922dc43e9342`；上游版权归 **Copyright (c) 2026 FullPeople** 所有。
 - **本项目修改**：把文字演出模块提取为独立扩展（独立入口、`com.obr-text-effects/*` 命名空间、构建/测试/部署脚本），并调整与修复了播放交互、编辑器窗口、快速播放、系统“减少动态”与入场延迟加载等行为；逐版本说明见 [README.md](README.md) 的更新记录。
-- **源码**：修改后的完整源码公开于 <https://github.com/ThecastDY/obr-text-effects>，并随部署包提供 `obr-text-effects-1.0.4-source.zip`（GPL-3.0）。
+- **源码**：修改后的完整源码公开于 <https://github.com/ThecastDY/obr-text-effects>，并随部署包提供 `obr-text-effects-1.0.6-source.zip`（GPL-3.0）。
 
 ## 非官方声明
 

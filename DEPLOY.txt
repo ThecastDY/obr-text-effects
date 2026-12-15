@@ -1,4 +1,4 @@
-文字演出（obr-text-effects）1.0.4 部署包
+文字演出（obr-text-effects）1.0.6 部署包
 ================================================
 
 本目录应整体上传到静态托管的 /obr-text-effects/ 路径。
@@ -7,7 +7,7 @@
   例如托管在 https://<你的域名>/obr-text-effects/ 时，把下面地址粘贴到 OwlBear 的
   Profile → Extensions → Add Extension（或房间的 Add Extension）：
   https://<你的域名>/obr-text-effects/manifest.json
-- 对应源码：/obr-text-effects/obr-text-effects-1.0.4-source.zip
+- 对应源码：/obr-text-effects/obr-text-effects-1.0.6-source.zip
   （GPL-3.0 第 6(d) 条要求在同一发布渠道提供；请勿删除。）
 - 许可与署名：LICENSE、NOTICE.md、THIRD-PARTY-NOTICES.md
 - 字体许可：fonts/text-effects/*-OFL.txt

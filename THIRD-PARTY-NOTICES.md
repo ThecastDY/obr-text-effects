@@ -157,4 +157,4 @@ SOFTWARE.
 
 ## 内嵌字体
 
-Noto Serif SC 与 Cinzel 子集的版权与 OFL 1.1 全文见 `public/fonts/text-effects/`（构建产物中为 `fonts/text-effects/`），不在此重复。
+Noto Serif SC 与 Cinzel 子集的版权与 OFL 1.1 全文见 `public/fonts/text-effects/`（构建产物中为 `fonts/text-effects/`），并在 [NOTICE.md](NOTICE.md) 第 5 节说明；不在此重复。

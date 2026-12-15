@@ -49,7 +49,7 @@ PLAYWRIGHT_EXECUTABLE_PATH="C:/Program Files (x86)/Microsoft/Edge/Application/ms
 
 手动上传（最快）：
 
-1. 本地运行 `pnpm package`，`release/github-upload/` 就是可直接上传的目录（已按 `/obr-text-effects/` 写好 manifest），或解压 `release/obr-text-effects-1.0.1-ghpages.zip`。
+1. 本地运行 `pnpm package`，`release/github-upload/` 就是可直接上传的目录（已按 `/obr-text-effects/` 写好 manifest），或解压 `release/obr-text-effects-1.0.6-ghpages.zip`。
 2. GitHub 仓库根目录上传 `github-upload/` 里的**全部内容**（`manifest.json` 必须在仓库根目录）。
 3. Settings → Pages → Source：`Deploy from a branch`；Branch：`main` / `/ (root)`；Save。
 4. 核对 `https://thecastdy.github.io/obr-text-effects/manifest.json` 返回 JSON，且 `assets/`、`fonts/` 全部 200。
@@ -58,8 +58,8 @@ PLAYWRIGHT_EXECUTABLE_PATH="C:/Program Files (x86)/Microsoft/Edge/Application/ms
 
 ### 2.2 自建服务器（如 `obr.dnd.center`）
 
-- 部署包：`obr-text-effects-1.0.1-site-text-effects.zip` → 上传到 `/var/www/obr-plugins/text-effects/`，nginx 映射 `/text-effects/`。
-- `obr-text-effects-1.0.1-root.zip` → 上传到子域名 / 站点根目录。
+- 部署包：`obr-text-effects-1.0.6-site-text-effects.zip` → 上传到 `/var/www/obr-plugins/text-effects/`，nginx 映射 `/text-effects/`。
+- `obr-text-effects-1.0.6-root.zip` → 上传到子域名 / 站点根目录。
 - 安装地址分别为 `https://obr.dnd.center/text-effects/manifest.json` 或 `https://<子域>/manifest.json`。
 - 建议加 `Access-Control-Allow-Origin: *`（`_headers` 已带，nginx 需自行配置）；不要加 `X-Frame-Options` / `frame-ancestors`；不要与 `/suite/`、`/suite-dev/` 混放。
 - GitHub Pages 国内访问可能波动；正式带团前让真实玩家用蜂窝网络测试。
@@ -119,9 +119,9 @@ PUBLIC_BASE=https://<slug>.deed.page/ pnpm build:deploy
 
 | 测试 | 覆盖 | 最近结果 |
 | --- | --- | --- |
-| `tests/controller-selftest.mjs` | 3 个合成 SDK 客户端：请求幂等、GM 权限重检、场景切换、迟到 / 过期 / 伪造包拒绝、STOP 抢先、停止后关闭、12KB 上限、独立命名空间、OPEN 只处理本连接、预览 / 房间播放 payload、全部效果参数校验与旧草稿迁移、运动函数确定性 | 22 / 22 通过 |
+| `tests/controller-selftest.mjs` | 3 个合成 SDK 客户端：请求幂等、GM 权限重检、场景切换、迟到 / 过期 / 伪造包拒绝、STOP 抢先、停止后关闭、12KB 上限、独立命名空间、OPEN 只处理本连接、预览 / 房间播放 payload、全部效果参数校验与旧草稿迁移、运动函数确定性、延迟加载窗口的入场重启与结束时间对齐、DM 房间播放点击穿透与临时停止动作（含 Esc 不可用时的降级） | 25 / 25 通过 |
 | `tests/run-renderer.mjs` | 生产渲染器：23 入场 / 18 退场 / 8 停留全部确定性、字素、7 种正文展开 × 横竖排、10 种装饰、9 个锚点、分页与销毁、片尾滚动、`textContent` 防注入 | 8 / 8 通过 |
-| `tests/run-browser.mjs` | 真实 OBR SDK + 合成宿主（GM + 玩家两个客户端、真实 postMessage 协议）：工具栏注册、启动器 / 快速播放 / 编辑器入口、OPEN→ACK→关闭 action、紧凑 / 放大与左 / 中 / 右窗口控制及标签恢复、草稿保存、本地预览、`Esc`、房间播放（GM 拦截 / 玩家穿透）、玩家不能停止、DM 停止、关闭编辑器、场景关闭、无未捕获错误 | 17 / 17 通过 |
+| `tests/run-browser.mjs` | 真实 OBR SDK + 合成宿主（GM + 玩家两个客户端、真实 postMessage 协议）：工具栏注册、启动器 / 快速播放 / 编辑器入口（无重复停止按钮）、OPEN→ACK→关闭 action、紧凑 / 放大与左 / 中 / 右窗口控制及标签恢复、编辑后的动画/装饰配置进入实际 overlay payload、系统减少动态提示与手动覆盖、播放窗口延迟加载后重启入场、草稿保存、最多 4 个快捷预设的设为/取消与第 5 个拒绝、快速播放面板选择快捷预设并播放、本地预览（可交互）、`Esc`、房间播放（GM 与玩家均穿透、DM 停止动作及 Esc 快捷键注册、玩家不能停止）、停止动作移除、自然结束后的状态清理与停止动作移除、关闭编辑器、场景关闭、无未捕获错误 | 23 / 23 通过 |
 | 真实 Owlbear 房间 | 多人、真实设备、真实透明层 / 层级、手机 | **尚未进行**（按下面清单验收） |
 
 测试证据由本地 `pnpm test` 生成在 `.local-evidence/`（含截图与 `result.json`；已 gitignore，不随源码包或部署包分发）。合成宿主不是真实 OBR，不能替代真实房间验收。
@@ -140,6 +140,11 @@ PUBLIC_BASE=https://<slug>.deed.page/ pnpm build:deploy
 10. 检查 `obr-text-effects` 与旧版 Full Suite 同时启用时：旧版功能（骰子、先攻、角色卡等）不受影响。
 11. 左上角扩展按钮打开「快速播放」面板，点「打开编辑器」后编辑器出现且小面板自动关闭、按钮不会卡在「正在打开…」；点「播放到房间」能直接重播上次配置。
 12. 编辑器右上角的「窗口：紧凑/放大」与「位置：居中/靠左/靠右」在真实 OBR 中生效，切换位置后当前标签页保留；关闭再打开沿用上次大小/位置。
+13. 在 Windows“动画效果”关闭（或浏览器模拟 `prefers-reduced-motion: reduce`）时打开编辑器：应看到「简化动态」自动勾选和提示；取消勾选后实际播放能看到动画与装饰，重新打开编辑器仍保持取消。
+14. 弱网 / 首次加载时播放：即使播放窗口晚于 0.5 秒准备时间才出现，也应看到入场动画（停留时间可能相应缩短），而不是直接进入静止画面。
+15. 房间播放时 DM 仍能移动棋子、拖动地图和掷骰；播放期间顶部工具菜单出现「结束文字演出」，按 `Esc` 或点击它后所有客户端同时结束，该按钮随后消失。预览仍可用画面内「结束演出」。
+16. 快速播放后等待演出自然结束：小面板不应再有需要手动点的「停止演出」按钮（1.0.5 已移除）；状态应变为“演出已结束”，DM 顶部停止动作同步消失。
+17. 在编辑器保存 5 个自定义预设，把前 4 个点「设为快捷」：前 4 个带 ★，第 5 个提示最多 4 个；快速播放面板列出「上次配置」+ 4 个快捷预设；选择其中一个后播放，房间出现该预设的标题/内容；删除快捷预设后星标和面板按钮同步移除。
 
 ## 4. 架构与实现说明
 
@@ -149,7 +154,7 @@ PUBLIC_BASE=https://<slug>.deed.page/ pnpm build:deploy
 左上角 action ─▶ launcher.html（快速播放 / 打开编辑器）
                   │
                   ├─ 打开编辑器：LOCAL OPEN ─▶ background ─▶ popover.open(control) + OPEN_ACK + action.close()
-                  └─ 快速播放 / 停止：LOCAL REQUEST ─▶ background controller
+└─ 快速播放：LOCAL REQUEST ─▶ background controller
 
 左侧工具栏 tool（background）──▶ openTextEffectControl()（一步打开编辑器）
 
@@ -163,7 +168,9 @@ control-page ──(LOCAL request)──▶ background controller
 ```
 
 - `launcher.ts` 不再直接打开编辑器，而是发送带 `requestId` 的 LOCAL `open` 请求并等待 `open-ack`；`background` 打开编辑器后回执、调用 `OBR.action.close()`（真实 OBR 中只有常驻 background 调用 action.close() 才可靠关闭左上角弹窗）。launcher 超时/失败会恢复按钮并提示，绝不长期停在「正在打开…」。
-- 快速播放由 launcher 读取本机草稿（`com.obr-text-effects/editor/v1`）后发送 `request`，background 校验权限/场景并走与编辑器相同的房间广播路径；支持通过 `stopped` 清除停止按钮。
+- 快速播放由 launcher 读取本机草稿（`com.obr-text-effects/editor/v1`）后发送 `request`，background 校验权限/场景并走与编辑器相同的房间广播路径；播放状态统一由 DM 的顶部停止动作（Esc/点击）或自然结束处理，launcher 不再放重复的「停止演出」按钮，只监听 `stopped` 更新状态文本。
+- 快捷预设同样存在 `com.obr-text-effects/editor/v1` 的 `quick` 字段（最多 4 个预设名称，只引用 `presets` 中存在的自定义预设）。编辑器在「我的预设」选中后通过「设为快捷 / 取消快捷」维护；launcher 读取 `draft` + `presets` + `quick`，渲染「上次配置」与快捷预设按钮，选择后把对应 config 发给现有 `request` 路径（后台协议不变）。launcher 用 `OBR.action.setHeight()` 按内容高度自适应，manifest 的 380px 作为 API 不可用时的兜底。
+- 演出自然结束时，background 在“动画结束 + 500ms 宽限”的定时器里关闭当前 modal 并向 LOCAL 发送 `stopped`；launcher 与编辑器据此清除停止状态，避免界面残留。
 - 编辑器窗口布局由 `editor-open.ts` 统一计算并保存在 `com.obr-text-effects/editor/window/v1`：默认 `compact`（800×600 或按视口收缩），可切 `wide`；位置 `center/left/right` 用 CENTER/TOP 锚点计算。大小切换调用 `popover.setWidth/setHeight`；位置切换会保存标签/滚动状态到 `sessionStorage`，由 background 的 `LAYOUT` 消息关闭并重新打开弹窗。
 - `control-page.ts` 通过 `com.obr-text-effects/request`（LOCAL）向 background 发起 play/stop，background 校验后广播或开 modal，并用 `status` 回执。
 - 房间播放时所有客户端各自开一个 `com.obr-text-effects/display/<id>` modal；`text-effect-display.html` 通过 `com.obr-text-effects/stop` 收到停止。
@@ -175,7 +182,9 @@ control-page ──(LOCAL request)──▶ background controller
 - `preview=false` 的 play/stop 要求实时 `getRole() === 'GM'`，并在异步等待后再次校验。
 - 每次 play 生成 UUID、场景 key、序号、`startsAt`/`expiresAt`；`PLAY` gate 校验发送者是 GM、场景 key、时间窗、序号去重、事件过期；`STOP` 校验 GM 与时间窗；`stopped` 集合阻止先 STOP 后到 PLAY。
 - 场景切换（`scene.onReadyChange`）关闭 modal 与编辑器，清空 gate/stopped/requests。
-- 房间播放：DM 端 modal 捕获输入（可点画面内停止 / Esc），玩家端 `disablePointerEvents:true`（不拦截画布），玩家端不能停止；本地预览所有人可停止自己的画面。
+- 显示页不再仅按系统 `prefers-reduced-motion` 静默降级：`prefersReducedMotion()` 优先读取编辑器写入的 `com.obr-text-effects/reduced-motion`（`1`/`0`），未设置时才回退系统偏好；编辑器复选框初始化与该值一致，取消勾选会写入 `0`，使预览与实际播放保持一致。该设置是本机偏好，各客户端各自决定是否简化。
+- 显示页在首个 `requestAnimationFrame` 才决定时间线：若当时已晚于 `event.startsAt + startDelay`（播放窗口加载慢），把入场重新从 0 开始，并从 `hold` 中扣除被跳过的时间；局部 `startsAt` 设为 `now - startDelay`，使入场立即播放、结束时间仍对齐原计划（`hold` 不够时归零，由后台关闭定时器兜底）。逻辑在 `display-timing.ts`，有单元测试和“人为延迟 1600ms 打开播放窗口”的浏览器回归。
+- 房间播放：所有客户端（含 DM）的显示 modal 均 `disablePointerEvents:true`，画布保持可操作；DM 的停止入口是播放期间临时创建的 tool action `com.obr-text-effects/stop-action`（`shortcut: 'Escape'`、图标 `stop.svg`，点击/快捷键都走同一个 LOCAL `request` stop 校验路径），停止或场景关闭后移除。若 OBR 保留 Escape 或拒绝该快捷键，动作降级为无快捷键的纯点击按钮，保证 DM 仍能结束演出。预览仍为可交互 modal，保留画面内按钮与 Esc。
 - 显示页在场景关闭时自行兜底关闭；`close()` 幂等；`pagehide` 清理。
 - profile 与场景数据只保存最小状态：`com.obr-text-effects/scene-key` 场景标识；草稿/预设在 `localStorage`；无服务端上报。
 
@@ -183,11 +192,11 @@ control-page ──(LOCAL request)──▶ background controller
 
 | 类型 | 本项目 |
 | --- | --- |
-| 工具 | `com.obr-text-effects/tool` |
+| 工具 / 动作 | `com.obr-text-effects/tool`、播放期间临时创建的 `com.obr-text-effects/stop-action`（`shortcut: Escape`） |
 | 弹窗 / 浮层 | `com.obr-text-effects/control`、`com.obr-text-effects/display/<id>` |
 | 场景元数据 | `com.obr-text-effects/scene-key` |
 | 广播 | `com.obr-text-effects/{request,status,play,stop,open,open-ack,stopped,layout}` |
-| 本地存储 | `com.obr-text-effects/editor/v1`、`com.obr-text-effects/editor/window/v1`、`com.obr-text-effects/reduced-motion`；标签恢复用 `sessionStorage` 的 `com.obr-text-effects/editor/ui/v1` |
+| 本地存储 | `com.obr-text-effects/editor/v1`（`{draft, presets, quick}`）、`com.obr-text-effects/editor/window/v1`、`com.obr-text-effects/reduced-motion`；标签恢复用 `sessionStorage` 的 `com.obr-text-effects/editor/ui/v1` |
 
 ### 4.4 与上游 Full Suite (Dev) 的差异
 
@@ -195,6 +204,11 @@ control-page ──(LOCAL request)──▶ background controller
 - 移除 `native-canvas` 的 `-native.html` 机制，显示页自带透明画布 CSS。
 - 画面内停止 / Esc、玩家端点击穿透、GM 端可停止、`stopped` 本地通知、场景关闭兜底、字素回退、启动重试。
 - 新增 launcher 快速播放、编辑器紧凑/放大与左/中/右位置、OPEN/ACK 启动链路；修复 action 弹窗残留导致「正在打开…」卡住的问题。
+- 修复系统减少动态时预览与实际播放不一致（动画/装饰失效）：简化动态改为可显式控制并同时作用于预览和实际播放，检测到系统偏好时给出提示。
+- 新增延迟加载兜底：播放窗口晚于预备时间时重启入场并缩短停留，避免开场动画被跳过；编辑器简化动态与实际播放联动。
+- 房间播放改为全员点击穿透；DM 通过临时 tool action（Esc 快捷键 + 可点击图标）停止，预览保持交互。
+- 移除快速播放面板的冗余「停止演出」按钮；自然结束由 background 发送 `stopped`，面板更新为“演出已结束”。
+- 新增最多 4 个快捷预设：编辑器「我的预设」支持「设为快捷 / 取消快捷」与 ★ 标记，快速播放面板可点选「上次配置」或快捷预设后播放；删除/撤销、旧存储迁移均兼容。
 - 保留 23/18/8/7/10/7 效果与两个内置预设、片尾贡献名单、草稿与预设持久化、12KB 限制与权限/场景/时间校验。
 - 上游代码基线：`dev` @ `6293e3f52dfc576fa3c259cce1fd922dc43e9342`；文字演出模块最后修改 `6c22286c69a50fa91398ff7ea90b73d4836a22a6`。
 
@@ -243,7 +257,7 @@ obr-text-effects/
 ## 6. 尚未完成 / 下一步
 
 - **真实 Owlbear Rodeo 房间验收**（第 3.1 节清单）：透明层、modal 层级、Esc 焦点、玩家点击穿透、手机布局需实机确认。
-- 重点复验 1.0.1：真实 OBR 中 background 调用 `OBR.action.close()` 是否可靠关闭左上角 action 弹窗（launcher 已加 ACK 重置与 500ms 兜底）；`setWidth/setHeight` 与 `LAYOUT` 重建是否能调整编辑器窗口；快速播放是否走通。
+- 重点复验 1.0.6：保存 5 个预设、设 4 个快捷、第 5 个被拒；快速播放面板选择快捷预设能否正确播放；删除/撤销后 ★ 与面板是否同步；面板高度是否自适应。并继续复验 1.0.5 的自然结束状态、1.0.4 的 DM 播放中操作与 Esc/顶部停止、1.0.3 的延迟加载入场、1.0.2 的减少动态提示、1.0.1 的 action.close / 窗口重建 / 快速播放。
 - 若用户希望左上角按钮**一步直达编辑器**，可以改为 launcher 自动发 OPEN（无快速面板）或提供偏好开关；这需要在真实 OBR 验证 action.close 可靠之后再做，否则关闭失败会留下小面板遮挡。
 - 若真实房间中 `Esc` 在 modal 未获焦点时不触发，可引导用户移动鼠标后点「结束演出」按钮；或考虑在 modal 打开后更积极地对 iframe 调用 `focus()` / 由 OBR 提供键盘事件。
 - 接受用户反馈决定是否增加「全观众锁定画布」开关或播放进度/倒计时提示。

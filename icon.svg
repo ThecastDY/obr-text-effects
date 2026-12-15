@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="文字演出">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b2019"/>
+      <stop offset="1" stop-color="#7c3124"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="36" y1="34" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe9ad"/>
+      <stop offset="1" stop-color="#e8a94d"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#f2d39b" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M14 21h28M14 31h36M14 41h25" stroke="#fff6e3" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M45.5 37.5l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="url(#gold)"/>
+  <circle cx="51" cy="17" r="2.2" fill="#ffd78c"/>
+</svg>

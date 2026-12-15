@@ -2,7 +2,7 @@
 
 本项目自身源码按 GPL-3.0 发布（见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)）。本文件列出构建产物中会一并分发的第三方组件及其许可；这些组件保留各自许可，不因随本项目分发而改为 GPL-3.0。
 
-版本说明：下列运行时依赖版本取自本项目 `pnpm-lock.yaml`（2026-12-15）：`@owlbear-rodeo/sdk` 3.1.0；其传递依赖 `events` 3.3.0、`immer` 10.2.0、`js-base64` 3.9.10、`uuid` 9.0.1。依赖升级后请按新锁文件重新核对本节。`vite`、`typescript`、`@playwright/test` 等开发依赖不进入构建产物，不需要在此列明。
+下列组件随本扩展的构建产物一并分发，版本为：`@owlbear-rodeo/sdk` 3.1.0；其传递依赖 `events` 3.3.0、`immer` 10.2.0、`js-base64` 3.9.10、`uuid` 9.0.1。它们保留各自许可。`vite`、`typescript`、`@playwright/test` 等仅供开发/构建/测试使用，不进入分发给用户的构建产物。
 
 ## @owlbear-rodeo/sdk 3.1.0（MIT）
 
@@ -153,7 +153,7 @@ SOFTWARE.
 
 ## 图标与素材
 
-本项目的 `public/icon.svg` 为独立绘制，未使用 Lucide、Feather 或上游图标素材。若后续复用上游 `src/icons.ts`、静态页内联 SVG、骰子图标或音效，请按上游 `THIRD-PARTY-NOTICES.md` 与 README 的鸣谢补充相应许可与署名。
+本扩展的 `icon.svg` 为独立绘制，未使用 Lucide、Feather 或上游图标素材。本扩展也不包含上游的骰子图标、音效或 `src/icons.ts`。
 
 ## 内嵌字体
 

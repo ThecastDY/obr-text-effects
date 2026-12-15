@@ -4,11 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>文字演出</title>
-    <script type="module" crossorigin src="./assets/launcher-BEPLdvSY.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/protocol-BX6pNgI6.js">
+    <script type="module" crossorigin src="./assets/launcher-vYCsK1dP.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/protocol-D5PafU2w.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-BEzX88b2.js">
-    <link rel="modulepreload" crossorigin href="./assets/editor-open-DN0L9HUD.js">
-    <link rel="stylesheet" crossorigin href="./assets/launcher-Dm8xQftA.css">
+    <link rel="stylesheet" crossorigin href="./assets/launcher-BH3Jq9M4.css">
   </head>
   <body>
     <main id="launcher">
@@ -19,11 +18,21 @@
           <p class="sub">Text Performance · 独立版</p>
         </div>
       </header>
-      <p class="intro">
-        标题、副标题、正文与片尾名单。40 多种入场／退场／停留效果，预览后可由 DM 播放到整个房间。
-      </p>
-      <button id="open" type="button" disabled>正在连接…</button>
-      <p class="hint">也可以点击左侧工具栏里的「文字演出」直接打开。</p>
+
+      <section class="quick-card" aria-label="快速播放">
+        <div class="quick-meta">
+          <p class="quick-label" id="quick-label">快速播放</p>
+          <p class="quick-title" id="quick-title">战斗开始</p>
+        </div>
+        <button id="quick-play" type="button" disabled>播放到房间</button>
+        <div class="launcher-row">
+          <button id="open" type="button" disabled>打开编辑器</button>
+          <button id="stop" type="button" hidden>停止演出</button>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">正在连接枭熊…</p>
+      <p class="hint">也可以点击左侧工具栏的「文字演出」直接打开编辑器；玩家不需要安装。</p>
     </main>
   </body>
 </html>

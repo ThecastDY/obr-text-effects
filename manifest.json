@@ -1,6 +1,6 @@
 {
   "name": "文字演出",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "manifest_version": 1,
   "author": "FullPeople（上游） · 独立提取版",
   "description": "从 Full Suite (Dev) 独立提取的文字演出：23 种入场、18 种退场、片尾名单与房间同步播放。可与旧版 Full Suite 共存。",
@@ -11,6 +11,6 @@
     "icon": "/obr-text-effects/icon.svg",
     "popover": "/obr-text-effects/launcher.html",
     "width": 300,
-    "height": 196
+    "height": 320
   }
 }
